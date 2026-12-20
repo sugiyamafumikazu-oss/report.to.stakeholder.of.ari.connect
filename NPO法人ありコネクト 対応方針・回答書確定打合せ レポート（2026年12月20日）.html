@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPO法人ありコネクト 対応方針・回答書確定打合せ レポート（2026年12月20日）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Utilitarian · NPO Governance & Legal Operations Brief
+ * Hero arrangement: Answer-first compact headline + deck + open 3-metric deadline strip
+ * Section order: Hero → Answer letter & legal contradictions → Timeline SVG → Security 3-col strip → Full-bleed band (Equipment negotiation + Table 1) → Dissolution vs continuation + SVG chart → Tax & admin Table 2 → Legal strategy & pull quote → Future business 2-col → Action matrix Table 3
+ * Fonts: IBM Plex Sans + Noto Sans JP (headings & body), IBM Plex Mono (table headers, chart ticks, dates/numbers)
+ * Palette/theme: Crisp Gallery White (#FFFFFF) paper, Deep Charcoal (#111827) ink, Functional Cobalt (#1D4ED8 / #1E3A8A text), Secondary Emerald (#047857 / #065F46 text), Cool Technical Grey (#F3F4F6) full-bleed band
+ * Image radius: 0 (no photos)
+ * Emphasis moment: Compact deadline strip in hero
+ * Signature element: Interactive-feel (zero-JS hover) 5-milestone execution timeline SVG
+ * Chart types: Horizontal execution timeline SVG + horizontal quantitative status bar chart SVG
+ */
+
+:root {
+  --paper: #FFFFFF;
+  --band: #F3F4F6;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #047857;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+  --font-sans: 'IBM Plex Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans JP', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 92px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  width: 100%;
+}
+
+/* Typography */
+h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 20px;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+  font-size: 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.deck {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 36px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Sections & Grid */
+.sec-s {
+  margin-top: 68px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.col-5 {
+  grid-column: span 5;
+}
+
+.col-7 {
+  grid-column: span 7;
+}
+
+/* Open Emphasis Metric Strip (0 cards) */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.metric-item {
+  min-width: 0;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+.metric-val.alt {
+  color: var(--accent-2-text);
+}
+
+.metric-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.metric-note {
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+/* Open 3-Column Strip */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.strip-col {
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+
+.strip-col.secondary {
+  border-top-color: var(--accent-2);
+}
+
+.strip-col.neutral {
+  border-top-color: var(--ink);
+}
+
+/* Open 2-Column Split */
+.strip-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.strip-2-col {
+  border-top: 1px solid var(--hair);
+  padding-top: 18px;
+}
+
+/* Full-Bleed Band (max 1) */
+.full-band {
+  margin-top: 68px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 48px var(--pad-x);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Lists */
+ul.clean-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+ul.clean-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+ul.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+ul.clean-list.alt li::before {
+  background: var(--accent-2);
+}
+
+/* Pull Quote */
+blockquote.pull-quote {
+  margin: 32px 0 0;
+  padding: 0 0 0 24px;
+  border-left: 3px solid var(--accent);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 52ch;
+}
+
+blockquote.pull-quote footer {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* Open Tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 14px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody td.num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+tbody td.owner {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Figures & Inline SVGs */
+figure.viz-fig {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+figure.viz-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+/* Zero-JS SVG Hover Interactions */
+.svg-group .mark {
+  transition: opacity 0.15s ease;
+  cursor: default;
+}
+
+.svg-group:hover .mark {
+  opacity: 0.45;
+}
+
+.svg-group .mark:hover {
+  opacity: 1;
+}
+
+.note-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.65;
+}
+
+/* Responsive (screen only, preserves A4 PDF print layout) */
+@media screen and (max-width: 860px) {
+  body {
+    padding: 40px var(--pad-x) 64px;
+  }
+  .grid-12, .metric-strip, .strip-3, .strip-2 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .col-5, .col-7 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .metric-strip, .strip-3, .strip-2 { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Answer-First Hero -->
+  <header>
+    <h1>回答書送付・情報遮断・退去交渉の3点を最優先し、解散判断は年明けへ保留</h1>
+    <p class="deck">2026年12月20日（日）のNPO法人ありコネクト対応方針打合せ（約130分／渡邉良美理事長・多家慎一郎理事・大窪真理氏・杉山史和相談役）の決定事項をまとめた。本日中の回答書送付と資産・アカウント保全を完了させた上で、年末の物件退去・設備交渉および弁護士見解を踏まえ、法人解散か再スタートかの最終判断を年明け以降に行う。</p>
+
+    <div class="metric-strip">
+      <div class="metric-item">
+        <div class="metric-val">12/20 23:59</div>
+        <div class="metric-label">回答書・公庫資料のLINE送付期限</div>
+        <div class="metric-note">Googleドライブ閲覧専用リンク（3日間公開）で高嶋氏・市川氏・藤井ゆか氏へ送付</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">12/31</div>
+        <div class="metric-label">物件退去・設備交渉の最終期限</div>
+        <div class="metric-note">エアコン・防犯カメラ・防災設備の撤去見積取得と残置交渉、住所訂正・廃止届出</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val alt">2027/1/20</div>
+        <div class="metric-label">源泉所得税の納付期限（約5万円）</div>
+        <div class="metric-note">収益事業廃止届出により法人住民税均等割（年7万円等）の減免手続きを並行</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Asymmetric Split -->
+  <section class="sec-s grid-12">
+    <div class="col-5">
+      <h2>12月14日総会の瑕疵を通知し、個人情報を保護した閲覧専用リンクで本日中に回答する</h2>
+    </div>
+    <div class="col-7 measure">
+      <p>貸主（高田燃料）からの明け渡し通知書と12月14日臨時社員総会議事録を突合した結果、高嶋氏が共同代表を自称しつつ大家側代理人のように振る舞い「法人内で法人へ要求している」構造的矛盾と、高田康子氏が大家側役員を兼任する自己契約的矛盾が確認された。</p>
+      <p>杉山相談役が作成した「保留事項に関する回答書」を読み合わせ、次の4点を骨子として確定した。第一に、12月14日の臨時社員総会は<strong>定款第24条第1項</strong>に基づく理事長招集を欠く瑕疵があり追認しないこと。第二に、退会届提出者は<strong>定款第9条</strong>等により正会員資格を喪失済みであること。第三に、保留事項1〜4への回答を本書面で完了すること。第四に、今後は<strong>NPO法第28条第3項</strong>に基づき利害関係人以外の第三者への資料開示に応じないことである。</p>
+      <p>添付資料は回答書PDFと日本政策金融公庫の返済表（残債資料）PDFの2点に限定した。通帳コピーには鈴木むつお氏・井村ひろこ氏・平戸やすこ氏・長沢氏・大竹健一郎氏・みねた氏ら個人寄付者名が多数記載されており、個人情報保護上の黒塗り対応が煩雑かつ開示不要と判断したため添付しない。</p>
+      <p>送付方法は郵送ではなく、渡邉理事長のGoogleドライブ（<code>y.watanabe@ari-cone.com</code>）から3日間限定の閲覧専用リンク（ダウンロード・印刷制限付き）を発行し、即時の電話応酬を避けるため本日夜遅めの時間帯（23時59分まで）にLINEで高嶋氏・市川氏・藤井ゆか氏の3名へ送付する。会議中に多家理事へテスト送信し、正常に閲覧できることを確認済みである。</p>
+    </div>
+  </section>
+
+  <!-- Section 2: Signature Timeline SVG -->
+  <section class="sec-s">
+    <h2>年末11日間の緊急対応と年明けの最終判断をつなぐ実行マイルストーン</h2>
+    <p class="measure">初動の回答書送付・情報遮断から年末の退去・行政届出、さらに年明けの納税と法人存続判断まで、期限が連続する。各フェーズのボトルネックを取りこぼさず処理することが、法的リスクと固定費流出を同時に止める条件となる。</p>
+
+    <figure class="viz-fig">
+      <div class="fig-title">12月20日の初動遮断から1月20日の源泉税納付まで、5つの重要節目が連続する</div>
+      <svg viewBox="0 0 700 400" width="100%" role="img" aria-label="2026年12月20日から2027年1月以降の実行マイルストーン">
+        <!-- Base Timeline Axis -->
+        <line x1="48" y1="92" x2="652" y2="92" stroke="#D1D5DB" stroke-width="3" />
+        <line x1="48" y1="92" x2="368" y2="92" stroke="#1D4ED8" stroke-width="3" />
+
+        <g class="svg-group">
+          <!-- Milestone 1: 12/20 -->
+          <g class="mark">
+            <title>2026年12月20日（本日中）：回答書LINE送付、法人PC回収、アカウント遮断、山下氏退職処理</title>
+            <circle cx="72" cy="92" r="10" fill="#1D4ED8" />
+            <circle cx="72" cy="92" r="4" fill="#FFFFFF" />
+            <text x="72" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">12/20</text>
+            <text x="72" y="44" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827">本日中</text>
+            <line x1="72" y1="106" x2="72" y2="148" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="24" y="168" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#111827">初動・資産保全</text>
+            <text x="24" y="190" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・回答書LINE送付</text>
+            <text x="24" y="210" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・法人PC今夜回収</text>
+            <text x="24" y="230" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・アカウント遮断</text>
+            <text x="24" y="250" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・山下氏退職日</text>
+          </g>
+
+          <!-- Milestone 2: 12/23 -->
+          <g class="mark">
+            <title>2026年12月23日頃：回答書・公庫資料の閲覧専用リンク公開終了（3日間限定）</title>
+            <circle cx="212" cy="92" r="9" fill="#1D4ED8" />
+            <circle cx="212" cy="92" r="3.5" fill="#FFFFFF" />
+            <text x="212" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">12/23</text>
+            <text x="212" y="44" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827">3日後</text>
+            <line x1="212" y1="106" x2="212" y2="278" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="164" y="298" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#111827">閲覧リンク終了</text>
+            <text x="164" y="320" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・Drive共有停止</text>
+            <text x="164" y="340" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・防犯カメラ遮断</text>
+            <text x="164" y="360" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・証拠映像の保全</text>
+          </g>
+
+          <!-- Milestone 3: 12/28-31 -->
+          <g class="mark">
+            <title>2026年12月28日〜31日：物件退去期限、設備残置・撤去交渉、住所訂正、収益事業廃止届出</title>
+            <circle cx="368" cy="92" r="10" fill="#1D4ED8" />
+            <circle cx="368" cy="92" r="4" fill="#FFFFFF" />
+            <text x="368" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">12/28-31</text>
+            <text x="368" y="44" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827">年末期限</text>
+            <line x1="368" y1="106" x2="368" y2="148" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="310" y="168" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#111827">退去・行政届出</text>
+            <text x="310" y="190" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・物件退去・設備決着</text>
+            <text x="310" y="210" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・年金/銀行住所訂正</text>
+            <text x="310" y="230" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・収益事業廃止届出</text>
+            <text x="310" y="250" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・弁護士相談実施</text>
+          </g>
+
+          <!-- Milestone 4: 1/20 -->
+          <g class="mark">
+            <title>2027年1月20日：源泉所得税の納付期限（試算約5万円）</title>
+            <circle cx="512" cy="92" r="9" fill="#047857" />
+            <circle cx="512" cy="92" r="3.5" fill="#FFFFFF" />
+            <text x="512" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#065F46">2027/1/20</text>
+            <text x="512" y="44" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827">納付期限</text>
+            <line x1="512" y1="106" x2="512" y2="278" stroke="#047857" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="456" y="298" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#065F46">源泉所得税納付</text>
+            <text x="456" y="320" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・納付額試算 約5万円</text>
+            <text x="456" y="340" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・役員変更届(県)</text>
+          </g>
+
+          <!-- Milestone 5: Jan+ -->
+          <g class="mark">
+            <title>2027年1月以降：弁護士見解・退去精算・公庫交渉を踏まえ解散または再スタートを最終決定</title>
+            <circle cx="636" cy="92" r="10" fill="#111827" />
+            <circle cx="636" cy="92" r="4" fill="#FFFFFF" />
+            <text x="636" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#111827">1月以降</text>
+            <text x="636" y="44" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827">方針確定</text>
+            <line x1="636" y1="106" x2="636" y2="148" stroke="#111827" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="562" y="168" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#111827">最終判断</text>
+            <text x="562" y="190" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・解散か存続か決定</text>
+            <text x="562" y="210" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・公庫リスケ交渉</text>
+            <text x="562" y="230" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">・正会員4名確保</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>出典：2026年12月20日打合せ録音（audio1657316647.m4a）。青色は年内緊急対応、緑色は法定納付、黒色は年明け以降の経営判断を示す。</figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 3: Open 3-Column Strip -->
+  <section class="sec-s">
+    <h2>法人PC回収とアクセス遮断を今夜中に完了し、証拠保全を固める</h2>
+    <p class="measure">回答書送付に伴う相手方からの不測のアクセスやデータ持ち出しを防ぐため、物理端末・クラウドアカウント・防犯カメラの3層で遮断措置を同時に実行する。</p>
+
+    <div class="strip-3">
+      <div class="strip-col">
+        <h3>法人PCの回収</h3>
+        <p>ホーム（さくらんぼ）に設置されている法人所有パソコンを、本日夜中に回収する。端末内の業務データおよびアカウントログイン状態が相手方に渡るリスクを断つ。</p>
+      </div>
+      <div class="strip-col secondary">
+        <h3>Googleアカウント遮断</h3>
+        <p><code>info@ari-cone.com</code>、<code>m.ookubo@ari-cone.com</code>、<code>y.watanabe@ari-cone.com</code> 等の転送設定解除・パスワード変更・2段階認証設定を実施し、高嶋氏・市川氏・高田康子氏の閲覧権限を遮断する。併せて相澤氏との年間顧問契約内容を確認する。</p>
+      </div>
+      <div class="strip-col neutral">
+        <h3>防犯カメラ保全</h3>
+        <p>設置業者の林氏（林エンジニアリング）へ至急連絡し、相手方からの防犯カメラ映像アクセスを遮断する。不法行為に基づく損害賠償請求の客観的証拠として映像データを保全する。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Full-Bleed Band + Table 1 -->
+  <section class="full-band">
+    <h2>設備は一律撤去せず「壁穴回避」を軸に残置・費用請求の交渉材料とする</h2>
+    <p class="measure">年末（12月28日頃）に撤去を予定していた3設備について交渉方針を転換した。大家（高田燃料・高田ご主人）は新築物件の壁に穴が残ることを強く嫌う傾向があり、過去にもアイダ設計とガス設置の壁穴を巡って揉めた経緯がある。撤去見積を取得しつつも、そのまま残置する代わりに撤去費用の免除や設置費用（80万円規模等）の請求・相殺交渉へ持ち込む。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>対象設備</th>
+            <th>設置業者</th>
+            <th>交渉・対応方針</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>エアコン</strong></td>
+            <td>コチデン</td>
+            <td>撤去見積を取得しつつ、壁穴回避を望む大家側へ「残置＋撤去費免除／設置費請求」の交渉カードとして提示</td>
+          </tr>
+          <tr>
+            <td><strong>防犯カメラ</strong></td>
+            <td>林氏（林エンジニアリング）</td>
+            <td>最優先で相手方の閲覧アクセスを遮断・証拠映像を保全した上で、撤去見積および残置交渉の対象に含める</td>
+          </tr>
+          <tr>
+            <td><strong>防災設備</strong></td>
+            <td>日生防災</td>
+            <td>撤去見積を確認し、他設備と一括で残置・設置費用（80万円規模等）の精算協議を行う</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: Dissolution vs Continuation + Quantitative SVG -->
+  <section class="sec-s">
+    <h2>存続か解散かの分岐点は連帯保証・公庫残債・正会員10名要件の3点にある</h2>
+    <p class="measure">NPO法人ありコネクトを解散すれば、法人住民税の均等割負担が止まり出血を止められるうえ、高田燃料との賃貸借契約主体そのものが消滅するメリットがある。一方で、存続・解散いずれを選ぶ場合でも、法的・財務的・組織的な3つのボトルネックを解消する必要がある。</p>
+
+    <div class="strip-3">
+      <div class="strip-col">
+        <h3>多家理事の連帯保証</h3>
+        <p>賃貸借契約における個人連帯保証について、弁護士は初見で「法人契約内の個人保証部分は無効ではないか」と指摘している。改めて正式な法的見解を確認する。</p>
+      </div>
+      <div class="strip-col secondary">
+        <h3>日本政策金融公庫の残債</h3>
+        <p>残債（返済表あり、44・37等の言及）は、手元の現預金で一部繰上返済して元本を減額し、残額をリスケジュール（月々少額返済）して新法人等の収益から返済する案を検討する。</p>
+      </div>
+      <div class="strip-col neutral">
+        <h3>正会員10名の法定要件</h3>
+        <p>存続には正会員（社員）10名以上が必要だが、現状は理事3名＋岡村氏・山田氏・杉山相談役等の約6名で4名不足している。深井氏・阿部氏への打診は見送る方針とした。</p>
+      </div>
+    </div>
+
+    <figure class="viz-fig">
+      <div class="fig-title">法人存続には法定の正会員10名に対しあと4名の確保が必要であり、固定費圧縮と並行して検討する</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="NPO法人存続要件（正会員数）と固定費構造の比較チャート">
+        <!-- Chart 1 Area: Member Requirement -->
+        <text x="16" y="34" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">NPO法人の正会員（社員）数：法定要件 10名</text>
+        <line x1="16" y1="52" x2="660" y2="52" stroke="#D1D5DB" stroke-width="1" />
+
+        <g class="svg-group">
+          <g class="mark">
+            <title>確保済み正会員：約6名（理事3名＋岡村氏・山田氏・杉山氏等）</title>
+            <rect x="16" y="74" width="336" height="52" fill="#1D4ED8" />
+            <text x="184" y="106" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">現状確保 約6名（60%）</text>
+          </g>
+          <g class="mark">
+            <title>不足分：あと4名（深井氏・阿部氏への打診は見送り）</title>
+            <rect x="352" y="74" width="224" height="52" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4,3" />
+            <text x="464" y="106" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#374151">不足 4名（40%）</text>
+          </g>
+        </g>
+
+        <!-- Target line at 10 members -->
+        <line x1="576" y1="62" x2="576" y2="146" stroke="#111827" stroke-width="2" />
+        <text x="586" y="96" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#111827">要件 10名</text>
+        <text x="586" y="116" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#4B5563">（NPO法）</text>
+
+        <!-- Scale ticks -->
+        <text x="16" y="152" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">0名</text>
+        <text x="352" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">6名</text>
+        <text x="576" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">10名</text>
+
+        <!-- Chart 2 Area: Cash Outflow & Tax Items Discussed -->
+        <text x="16" y="216" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">会議内で確認された主な金額水準（試算・交渉基準）</text>
+        <line x1="16" y1="234" x2="660" y2="234" stroke="#D1D5DB" stroke-width="1" />
+
+        <g class="svg-group">
+          <!-- Bar 1: Equipment cost -->
+          <g class="mark">
+            <title>設備設置費用の交渉基準：約80万円規模（エアコン・防犯カメラ・防災設備の残置交渉材料）</title>
+            <text x="16" y="274" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827">設備設置費（交渉基準）</text>
+            <rect x="210" y="254" width="340" height="28" fill="#1D4ED8" />
+            <text x="562" y="274" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#1E3A8A">約80万円規模</text>
+          </g>
+
+          <!-- Bar 2: Corporate tax -->
+          <g class="mark">
+            <title>法人住民税均等割：年約7万円（収益事業廃止届出により減免・免除手続きを進める）</title>
+            <text x="16" y="320" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827">法人住民税均等割（年）</text>
+            <rect x="210" y="300" width="42" height="28" fill="#047857" />
+            <text x="264" y="320" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#065F46">年7万円（廃止届で減免対象）</text>
+          </g>
+
+          <!-- Bar 3: Withholding tax -->
+          <g class="mark">
+            <title>源泉所得税の納付試算：約5万円（2027年1月20日納付期限）</title>
+            <text x="16" y="366" font-family="Noto Sans JP, sans-serif" font-size="14" fill="#111827">源泉所得税（1/20期限）</text>
+            <rect x="210" y="346" width="30" height="28" fill="#374151" />
+            <text x="252" y="366" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#111827">約5万円（試算）</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>注：正会員数は現時点の想定人数（約6名）、源泉所得税・設備設置費は打合せ内の試算・言及水準。出典：2026年12月20日打合せ録音。</figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 6: Tax & Admin Table 2 -->
+  <section class="sec-s">
+    <h2>収益事業廃止届出と住所訂正を年内に済ませ、固定費と手続き漏れを防ぐ</h2>
+    <p class="measure">自立援助ホームの収益事業廃止届出書を税務署・県財務事務所・三島市へ提出することで、法人を直ちに解散しなくても均等割（年7万円等）の減免・免除が可能となる。また、理事・監事の辞任に伴う変更は法務局登記（代表理事のみ対象）ではなく静岡県への届出で完結する。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>手続き項目</th>
+            <th>提出先・関係先</th>
+            <th>期限</th>
+            <th>具体内容・備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>社会保険の退職処理</strong></td>
+            <td>年金事務所等</td>
+            <td class="num">2026/12/20付</td>
+            <td>山下じん氏の退職処理を実施（11月分までは手続き完了済み）</td>
+          </tr>
+          <tr>
+            <td><strong>住所不一致の訂正</strong></td>
+            <td>年金事務所・取引銀行</td>
+            <td class="num">2026年12月中</td>
+            <td>法人登記住所と事業所住所（162-10等）の相違を年内に是正</td>
+          </tr>
+          <tr>
+            <td><strong>収益事業廃止届出書</strong></td>
+            <td>沼津税務署・財務事務所・三島市</td>
+            <td class="num">年内〜速やかに</td>
+            <td>自立援助ホームの収益事業を廃止し、法人住民税均等割（年7万円等）の減免手続きを進める</td>
+          </tr>
+          <tr>
+            <td><strong>役員変更届出書</strong></td>
+            <td>静岡県（所轄庁）</td>
+            <td class="num">辞任届受理後速やかに</td>
+            <td>理事・監事の辞任を県へ届出（法務局の登記対象は代表理事のみのため登記不要）</td>
+          </tr>
+          <tr>
+            <td><strong>源泉所得税の納付</strong></td>
+            <td>税務署（金融機関等）</td>
+            <td class="num">2027/01/20</td>
+            <td>納付額試算は約5万円程度。期限内の資金確保と納付を厳守</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 7: Legal Strategy & Pull Quote -->
+  <section class="sec-s grid-12">
+    <div class="col-5">
+      <h2>法的対応は客観的証拠と過去の経緯整理を軸に弁護士・警視庁OBと連携する</h2>
+    </div>
+    <div class="col-7 measure">
+      <p>渡邉理事長以外の筆跡で作成・送付された書面（立ち入り禁止等の内容）については、有印私文書偽造として警察相談の端緒になり得るか弁護士と検討し、必要に応じて警視庁OBとも連携する。不法行為に基づく損害賠償請求に向けては、防犯カメラ映像の保全を最優先とする。</p>
+      <p>周辺トラブルの背景として、島田の物件（A氏）と高嶋氏の家賃差額トラブル（25万円の約束に対し15万円のみ支払いで約4回終了、調停・刑事事件準備中との松井氏情報）や、前任の自立援助ホーム運営者・石川れいこ氏の経緯（虐待認定・休止、家賃滞納、ユニオンとの給与未払い争議・横浜の弁護士・内容証明）と高田康子氏の関係性も再確認した。</p>
+
+      <blockquote class="pull-quote">
+        「弁護士との打合せでは経緯を長く語るよりも、聞かれた質問形式に対して端的に事実で回答することで、法的な判断をスムーズに引き出す。」
+        <footer>—— 杉山相談役（弁護士連携時の留意事項確認より）</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Section 8: Future Business Ideas (Open 2-Column) -->
+  <section class="sec-s">
+    <h2>再スタートを見据えた新規事業は固定収益型と法的制約の切り分けが鍵になる</h2>
+    <p class="measure">現行トラブルの収束後に新法人または再スタートで展開し得る事業案をブレストした。公的補助に依存するモデルは収益化が難しいため、安定した月額収入を見込めるモデルと法的制限の確認が前提となる。</p>
+
+    <div class="strip-2">
+      <div class="strip-2-col">
+        <h3>有力な事業構想</h3>
+        <ul class="clean-list">
+          <li><strong>福祉事業所向けシェアオフィス／コワーキングスペース</strong>：複合機等を共有し、月額3〜5万円×10社規模（月収30〜50万円ベース）で運営。郊外立地・駐車場確保、多家理事拠点の活用案。</li>
+          <li><strong>相談カフェ</strong>：シングルマザーの相談支援と就労支援を組み合わせた拠点運営。</li>
+          <li><strong>農福連携</strong>：青空等の事例を踏まえた農業と福祉の連携モデル。</li>
+        </ul>
+      </div>
+      <div class="strip-2-col">
+        <h3>収益性・法規制上の留意点</h3>
+        <ul class="clean-list alt">
+          <li><strong>子ども食堂の収益化限界</strong>：補助金は食材費や赤字補填が中心であり、事業単体での収益化は極めて困難。</li>
+          <li><strong>老人ホーム×行政書士業務の法的制限</strong>：介護・福祉分野における紹介料禁止などの法規制に抵触しないスキーム設計が必須。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Action Items Table 3 -->
+  <section class="sec-s">
+    <h2>優先順位別アクションアイテム一覧</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>期限</th>
+            <th>タスク内容</th>
+            <th>担当</th>
+            <th>備考・条件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">2026/12/20 23:59</td>
+            <td>回答書PDF・公庫返済表PDFの閲覧専用リンク（3日間公開）をLINE送付</td>
+            <td class="owner">渡邉理事長</td>
+            <td>高嶋氏・市川氏・藤井ゆか氏の3名宛。夜遅めに送付（テスト済み）</td>
+          </tr>
+          <tr>
+            <td class="num">2026/12/20 今夜</td>
+            <td>ホーム（さくらんぼ）に設置の法人PC回収</td>
+            <td class="owner">渡邉理事長・多家理事</td>
+            <td>資産保全・情報流出防止</td>
+          </tr>
+          <tr>
+            <td class="num">2026/12/20〜至急</td>
+            <td>法人Googleアカウントのパスワード変更・転送解除・2段階認証設定</td>
+            <td class="owner">渡邉理事長・大窪氏</td>
+            <td>高嶋氏・市川氏・高田康子氏のアクセス完全遮断</td>
+          </tr>
+          <tr>
+            <td class="num">至急</td>
+            <td>防犯カメラの閲覧権限遮断・証拠映像保全を林氏へ依頼</td>
+            <td class="owner">渡邉理事長・多家理事</td>
+            <td>林エンジニアリングへ連絡。損害賠償請求の証拠保全</td>
+          </tr>
+          <tr>
+            <td class="num">2026/12/20〜速やかに</td>
+            <td>山下じん氏の社会保険退職処理</td>
+            <td class="owner">杉山氏・事務担当</td>
+            <td>12月20日付退職（11月分完了済み）</td>
+          </tr>
+          <tr>
+            <td class="num">2026/12/28〜31</td>
+            <td>設備撤去見積の確認および残置＋設置費用請求・撤去費免除交渉</td>
+            <td class="owner">渡邉理事長・多家理事</td>
+            <td>コチデン・林エンジニアリング・日生防災・高田燃料</td>
+          </tr>
+          <tr>
+            <td class="num">2026年12月中</td>
+            <td>年金事務所・銀行の住所不一致訂正／相澤氏の年間顧問契約確認</td>
+            <td class="owner">渡邉理事長・杉山氏・大窪氏</td>
+            <td>162-10等の住所相違是正および顧問契約条件の確認</td>
+          </tr>
+          <tr>
+            <td class="num">年内〜至急</td>
+            <td>弁護士相談（連帯保証無効確認・損害賠償・私文書偽造／警察相談）</td>
+            <td class="owner">渡邉理事長・多家理事・杉山氏</td>
+            <td>必要に応じ警視庁OBとも連携</td>
+          </tr>
+          <tr>
+            <td class="num">年内〜速やかに</td>
+            <td>収益事業廃止届出書の提出／理事・監事の役員変更届出書（静岡県）</td>
+            <td class="owner">渡邉理事長・杉山氏</td>
+            <td>沼津税務署・財務事務所・三島市／静岡県へ提出</td>
+          </tr>
+          <tr>
+            <td class="num">2027/01/20</td>
+            <td>源泉所得税の納付（試算約5万円）</td>
+            <td class="owner">渡邉理事長・経理担当</td>
+            <td>納付期限厳守</td>
+          </tr>
+          <tr>
+            <td class="num">2027年1月以降</td>
+            <td>公庫への一部繰上返済・リスケ相談および法人存続／解散の最終判断</td>
+            <td class="owner">渡邉理事長・多家理事・杉山氏</td>
+            <td>存続時は正会員あと4名の確保が必要</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="note-footer">
+    セキュリティ上の配慮から、会議録音内で口頭確認されたアカウントのパスワード等の認証情報は本レポートから除外しています。詳細発言はGoogleドライブ内「ア・アリコ・ありコネクト ＞ 会議議事録」の全文文字起こしドキュメントをご参照ください。
+  </footer>
+
+</main>
+</body>
+</html>
